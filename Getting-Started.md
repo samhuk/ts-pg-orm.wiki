@@ -1,12 +1,10 @@
-# Getting Started
-
 This guide will walk you through creating a `TsPgOrm` instance for a simple two-object app. Let's call this example app "User Article API".
 
-## Prerequisites
+# Prerequisites
 
 [node and npm](https://nodejs.org/en/download/)
 
-## Installing
+# Installing
 
 `npm i --save ts-pg-orm`
 
@@ -45,7 +43,7 @@ const ARTICLE_DFD = createDataFormatDeclaration({
 } as const)
 ```
 
-## Creating the `TsPgOrm` Instance
+# Creating the `TsPgOrm` Instance
 
 We need to load in our two DFDs and define any **Relations** between them. In this case, they have one relation: Articles have a `creatorUserId` field that will relate to one User. We achieve this like this:
 
@@ -66,7 +64,7 @@ const ORM = createTsPgOrm()
 
 Here we have created the `TsPgOrm` ORM instance, loading in our DFDs defined earlier and defining a "one-to-many" relation from a User to an Article. This is because a User can create (relate to) *many* Articles, however an Article can only be created by (relate to) *one* User.
 
-## Connecting the `TsPgOrm` to PostgreSQL and Provisioning
+# Connecting the `TsPgOrm` to PostgreSQL and Provisioning
 
 Before using the ORM, it needs to connect to a PostgreSQL database. ts-pg-orm uses `simple-pg-client` for this. After this, we need to tell `TsPgOrm` to provision all of the required tables. This can be done like this (using async/await, but .then() can be used instead):
 
@@ -95,18 +93,18 @@ const provisionOrm = async () => {
 
 This will use `simple-pg-client` to connect to the defined PostgreSQL database, create the defined table (if it doesn't already exist), and then create all of the required tables for the `TsPgOrm` instance. We have returned `stores`, which is an object containing all of our object stores.
 
-## Using the ORM
+# Using the ORM
 
 Now that we have created our `TsPgOrm` instance, connected it, and provisioned it, we can now use it!
 
-### Adding Records
+## Adding Records
 
 ```typescript
 const user1 = await stores.user.create({ name: 'User 1', email: 'user1@email.com', passwordHash: '123' })
 const article1 = await stores.article.create({ title: 'Article 1', creatorUserId: user1.id, body: 'lorum ipsum' })
 ```
 
-### Getting Records
+## Getting Records
 
 ```typescript
 import { Operator } from '@samhuk/data-filter/dist/types'
