@@ -126,3 +126,27 @@ const userWithTheirArticles = stores.user.getSingle({
   },
 })
 ```
+
+# Creating Types
+
+As well as object store functionality, ts-pg-orm comes with a collection of generic types to create useful types from your defined Data Formats and Relations. We can achieve this like this:
+
+```typescript
+import { ToRecord, CreateRecordOptions } from 'ts-pg-orm/dist/dataFormat/types'
+
+type UserRecord = ToRecord<typeof USER_DFD>
+/*
+type UserRecord = {
+    dateDeleted?: string;
+    id: number;
+    uuid: string;
+    dateCreated: string;
+    name: string;
+    email: string;
+    passwordHash: string;
+}
+*/
+type CreateUserRecordOptions = CreateRecordOptions<typeof USER_DFD>
+type ArticleRecord = ToRecord<typeof ARTICLE_DFD>
+type CreateArticleRecordOptions = CreateRecordOptions<typeof ARTICLE_DFD>
+```
