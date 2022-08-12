@@ -110,7 +110,7 @@ const article1 = await stores.article.create({ title: 'Article 1', creatorUserId
 import { Operator } from '@samhuk/data-filter/dist/types'
 import { SortingDirection } from '@samhuk/data-query/dist/sorting/types'
 
-const user1WithTheirArticles = stores.user.GetSingle({
+const user1WithTheirArticles = stores.user.getSingle({
   fields: ['uuid', 'name', 'email', 'dateCreated'],
   filter: { field: 'dateDeleted', op: Operator.EQUALS, val: null },
   relations: {
