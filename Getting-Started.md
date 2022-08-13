@@ -127,6 +127,14 @@ const userWithTheirArticles = stores.user.getSingle({
 })
 ```
 
+## Deleting Records
+
+```typescript
+await stores.user.deleteSingle({
+  filter: { field: 'id', op: Operator.EQUALS, val: 1 },
+})
+```
+
 # Creating Types
 
 As well as object store functionality, ts-pg-orm comes with a collection of generic types to create useful types from your defined Data Formats and Relations. We can achieve this like this:
