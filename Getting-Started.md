@@ -66,7 +66,7 @@ Here we have created the `TsPgOrm` ORM instance, loading in our DFDs defined ear
 
 # Connecting the `TsPgOrm` to PostgreSQL and Provisioning
 
-Before using the ORM, it needs to connect to a PostgreSQL database. ts-pg-orm uses `simple-pg-client` for this. After this, we need to tell `TsPgOrm` to provision all of the required tables. This can be done like this (using async/await, but .then() can be used instead):
+Before using the `TsPgOrm` instance, it needs to connect to a PostgreSQL database. ts-pg-orm uses `simple-pg-client` to achieve this. After connecting to the database, we need to tell `TsPgOrm` to provision all of the required tables. This can be done like this (here we will use async/await, but feel free to use your favorite asynchronous approach):
 
 ```typescript
 import { createConsoleLogEventHandlers } from 'simple-pg-client'
@@ -91,7 +91,7 @@ const provisionOrm = async () => {
 }
 ```
 
-This will use `simple-pg-client` to connect to the defined PostgreSQL database, create the defined table (if it doesn't already exist), and then create all of the required tables for the `TsPgOrm` instance. We have returned `stores`, which is an object containing all of our object stores.
+This will use `simple-pg-client` to connect to the defined PostgreSQL server, create the defined database if it doesn't already exist, and then create all of the required tables for the `TsPgOrm` instance. We have returned `stores`, which is an object containing all of our object stores.
 
 # Using the ORM
 
