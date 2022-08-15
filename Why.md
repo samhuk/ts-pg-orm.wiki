@@ -1,3 +1,3 @@
-I have seen several PostgreSQL ORMs out there for the Javascript ecosystem, however they all, in my own view, lack one or more critical features. Either Typescript support, or provide little abstraction over just creating your own SQL template strings.
+I have seen several PostgreSQL ORMs out there for the Javascript ecosystem, however they all, in my own view, lack one or more critical features. They either lack Typescript support, or provide little abstraction over just creating your own SQL template strings.
 
 Many of my projects require persistence for a NodeJS backend. I thought that there must be a better way than manually typing out SQL template strings. I thought that it was strange that we don't have an Entity Framework-ish tool out there for PostgreSQL and Typescript (as far as my searching goes) that easily converts a description of data structures into no-guess-work Typescript stores with rich support for relational data.
