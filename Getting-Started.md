@@ -85,7 +85,7 @@ const provisionOrm = async () => {
     },
   })
 
-  const stores = await ORM.createStores({ unprovisionJoinTables: true, unprovisionStores: true })
+  const stores = await ORM.createStores({ unprovisionStores: true })
 
   return stores
 }
