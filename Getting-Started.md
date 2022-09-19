@@ -1,4 +1,4 @@
-This guide will walk you through creating a `TsPgOrm` instance for a simple two-object app. Let's call this example app "User Article API".
+This guide will walk you through creating a `TsPgOrm` instance and data stores for a simple two-object app. For this example, we will call it the "User Article API".
 
 # Prerequisites
 
@@ -10,7 +10,7 @@ This guide will walk you through creating a `TsPgOrm` instance for a simple two-
 
 ## Defining Our Objects
 
-In ts-pg-orm, we define what our objects are via **Data Formats**. To create these, we create **Data Format Declarations** (DFD). For our User Article API, we will want to define two DFDs: A "user" and an "article".
+In ts-pg-orm, we define what our objects are via **Data Formats**. To create these, we create **Data Format Declarations** (DFD). For our User Article API, we will want to create two DFDs: A "user" and an "article".
 
 Our User DFD can be defined like this:
 
@@ -64,14 +64,14 @@ const ORM = createTsPgOrm()
 
 Here we have created the `TsPgOrm` ORM instance, loading in our DFDs defined earlier and defining a "one-to-many" relation from a User to an Article. This is because a User can create (relate to) *many* Articles, however an Article can only be created by (relate to) *one* User.
 
-# Connecting the `TsPgOrm` to PostgreSQL and Provisioning
+# Connecting the `TsPgOrm` to PostgreSQL and Creating and Provisioning Data Stores
 
-Before using the `TsPgOrm` instance, it needs to connect to a PostgreSQL database. ts-pg-orm uses `simple-pg-client` to achieve this. After connecting to the database, we need to tell `TsPgOrm` to provision all of the required tables. This can be done like this (here we will use async/await, but feel free to use your favorite asynchronous approach):
+Before using the `TsPgOrm` instance, it needs to connect to a PostgreSQL database. ts-pg-orm uses `simple-pg-client` to achieve this. After connecting to the database, we can proceed with creating our data stores. This can be done like this (in this example we will use async/await):
 
 ```typescript
 import { createConsoleLogEventHandlers } from 'simple-pg-client'
 
-const provisionOrm = async () => {
+const createOrmStores = async () => {
   await ORM.initDbClient({
     host: 'localhost',
     port: 5432,
@@ -86,18 +86,17 @@ const provisionOrm = async () => {
   })
 
   const stores = await ORM.createStores({ unprovisionStores: true })
-
   return stores
 }
 ```
 
-This will use `simple-pg-client` to connect to the defined PostgreSQL server, create the defined database if it doesn't already exist, and then create all of the required tables for the `TsPgOrm` instance. We have returned `stores`, which is an object containing all of our object stores.
+This will use `simple-pg-client` to connect to the defined PostgreSQL server, create the defined database if it doesn't already exist, and then create all of the required tables for the data stores. We have returned `stores`, which is an object containing all of the stores, named according to the loaded Data Format Declarations.
 
-# Using the ORM
+# Using Data Stores
 
-Now that we have created our `TsPgOrm` instance, connected it, and provisioned it, we can now use it!
+Now that we have created our `TsPgOrm` instance, connected it, and provisioned it, we can now use it to perform CRUD operations!
 
-## Adding Records
+## Creating Records
 
 ```typescript
 const user1 = await stores.user.create({ name: 'User 1', email: 'user1@email.com', passwordHash: '123' })
@@ -110,7 +109,7 @@ const article1 = await stores.article.create({ title: 'Article 1', creatorUserId
 import { Operator } from '@samhuk/data-filter/dist/types'
 import { SortingDirection } from '@samhuk/data-query/dist/sorting/types'
 
-const userWithTheirArticles = stores.user.getSingle({
+const userWithTheirArticles = stores.user.get({
   fields: ['uuid', 'name', 'email', 'dateCreated'],
   filter: { field: 'dateDeleted', op: Operator.EQUALS, val: null },
   relations: {
@@ -127,17 +126,32 @@ const userWithTheirArticles = stores.user.getSingle({
 })
 ```
 
+## Updating Records
+
+```typescript
+await stores.user.update({
+  record: { name: 'not User 1 anymore' },
+  query: {
+    filter: { field: 'id', op: Operator.EQUALS, val: 1 },
+  },
+  return: 'first',
+})
+```
+
 ## Deleting Records
 
 ```typescript
-await stores.user.deleteSingle({
-  filter: { field: 'id', op: Operator.EQUALS, val: 1 },
+await stores.user.delete({
+  query: {
+    filter: { field: 'id', op: Operator.EQUALS, val: 1 },
+  },
+  return: 'first',
 })
 ```
 
 # Creating Types
 
-As well as object store functionality, ts-pg-orm comes with a collection of generic types to create useful types from your defined Data Formats and Relations. We can achieve this like this:
+ts-pg-orm allows us to define record types from our Data Format Declarations, using a collection of generic types, like so:
 
 ```typescript
 import { ToRecord, CreateRecordOptions } from 'ts-pg-orm/dist/dataFormat/types'
