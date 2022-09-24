@@ -6,7 +6,7 @@ This guide will walk you through creating a `TsPgOrm` instance and data stores f
 
 # Installing
 
-`npm i --save ts-pg-orm`
+`npm i --save ts-pg-orm @samhuk/data-filter @samhuk/data-query`
 
 # Configuration
 
