@@ -8,7 +8,9 @@ This guide will walk you through creating a `TsPgOrm` instance and data stores f
 
 `npm i --save ts-pg-orm`
 
-## Defining Our Objects
+# Configuration
+
+## Defining Objects
 
 In ts-pg-orm, we define what our objects are via **Data Formats**. To create these, we create **Data Format Declarations** (DFD). For our User Article API, we will want to create two DFDs: A "user" and an "article".
 
@@ -43,7 +45,7 @@ const ARTICLE_DFD = createDataFormatDeclaration({
 } as const)
 ```
 
-# Creating the `TsPgOrm` Instance
+## Creating the `TsPgOrm` Instance
 
 We need to load in our two DFDs and define any **Relations** between them. In this case, they have one relation: Articles have a `creatorUserId` field that will relate to one User. We achieve this like this:
 
@@ -64,7 +66,7 @@ const ORM = createTsPgOrm()
 
 Here we have created the `TsPgOrm` ORM instance, loading in our DFDs defined earlier and defining a "one-to-many" relation from a User to an Article. This is because a User can create (relate to) *many* Articles, however an Article can only be created by (relate to) *one* User.
 
-# Connecting the `TsPgOrm` to PostgreSQL and Creating and Provisioning Data Stores
+## Connecting and Provisioning
 
 Before using the `TsPgOrm` instance, it needs to connect to a PostgreSQL database. ts-pg-orm uses `simple-pg-client` to achieve this. After connecting to the database, we can proceed with creating our data stores. This can be done like this (in this example we will use async/await):
 
