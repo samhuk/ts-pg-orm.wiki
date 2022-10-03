@@ -67,7 +67,7 @@ import { Operator } from '@samhuk/data-filter/dist/types'
 const result = await stores.user.get({
   fields: [],
   filter: {
-    field: 'id', op: Operator.EQUALS, val: 1,
+    field: 'id', op: Operator.EQUALS, val: 5,
   },
   relations: {
     userAddress: { fields: ['city'] }
@@ -81,7 +81,7 @@ Get the user with id 5, with their personal address, their 5 latest undeleted ar
 ```Typescript
 const result = await stores.user.get({
   filter: {
-    field: 'id', op: Operator.EQUALS, val: 1,
+    field: 'id', op: Operator.EQUALS, val: 5,
   },
   relations: {
     userAddress: {
