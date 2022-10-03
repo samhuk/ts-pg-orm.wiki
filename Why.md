@@ -1,3 +1,3 @@
-Several PostgreSQL ORMs exist out there for the Javascript ecosystem, such as Prisma and TypeORM, however in my own view they each lack one or more desirable features. They either lack full Typescript support, don't fully support related data querying, or are missing useful store functions.
+Several PostgreSQL ORMs exist out there for the Javascript ecosystem, such as Prisma, MikroORM and TypeORM, however they each lack one or more desirable features such as *full* Typescript support, related data querying, paging on related data, paging on UPDATE and DELETE functions, etc.
 
 Many NodeJS applications require PostgreSQL persistance. I thought that there needs to be a truly delightful and zero guess-work solution.
