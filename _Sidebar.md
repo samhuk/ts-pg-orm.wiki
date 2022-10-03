@@ -2,7 +2,7 @@
 
 [Home](https://github.com/samhuk/ts-pg-orm/wiki)
 
-[Getting Started](https://github.com/samhuk/ts-pg-orm/wiki/Getting-Started)
+[Getting Started](https://github.com/samhuk/ts-pg-orm/wiki/Getting-Started) 🚀
 
 # Configuration
 
