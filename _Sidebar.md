@@ -14,6 +14,6 @@
 
 [Usage with existing pg Client](https://github.com/samhuk/ts-pg-orm/wiki/Usage-With-Client-(from-pg))
 
-# Tests
+# Testing Methodology
 
-TODO
+[Integration Tests](https://github.com/samhuk/ts-pg-orm/wiki/Integration-Tests)
