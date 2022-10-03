@@ -96,7 +96,7 @@ This will use `simple-pg-client` to connect to the defined PostgreSQL server, cr
 
 # Using Data Stores
 
-Now that we have created our ORM instance, connected it, and provisioned it, we can now use it to perform CRUD operations!:
+With the ORM instance, created, connected, and provisioned, we can start performing fully auto-completing CRUD operations on data stores:
 
 ## Creating Records
 
