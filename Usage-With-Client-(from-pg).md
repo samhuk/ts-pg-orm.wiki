@@ -10,9 +10,8 @@ const client = new Client(...)
 // client connection logic
 // ...
 
-const ORM = createTsPgOrm()
-  .loadDataFormats([...])
-  .loadRelations(dfs => [...])
+const ORM = createTsPgOrm([...] as const)
+  .setRelations([...] as const)
 
 ORM.setDbClientByClient({ client })
 ```
