@@ -1,7 +1,6 @@
 This section describes the available data types and sub-types of ts-pg-orm, and provides some examples of each.
 
-There are 5 available data types: [Number](https://github.com/samhuk/ts-pg-orm/wiki/API#number), [String](https://github.com/samhuk/ts-pg-orm/wiki/API#string), [Boolean](https://github.com/samhuk/ts-pg-orm/wiki/API#boolean), [Epoch](https://github.com/samhuk/ts-pg-orm/wiki/API#epoch), [JSON](
-https://github.com/samhuk/ts-pg-orm/wiki/API#json). Each of these have their own sub-types.
+There are 5 available data types: [Number](https://github.com/samhuk/ts-pg-orm/wiki/Data-Types#number), [String](https://github.com/samhuk/ts-pg-orm/wiki/Data-Types#string), [Boolean](https://github.com/samhuk/ts-pg-orm/wiki/Data-Types#boolean), [Epoch](https://github.com/samhuk/ts-pg-orm/wiki/Data-Types#epoch), [JSON](https://github.com/samhuk/ts-pg-orm/wiki/Data-Types#json). Each of these have their own sub-types.
 
 # Number
 
