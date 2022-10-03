@@ -17,3 +17,7 @@
 # Testing Methodology
 
 [Integration Tests](https://github.com/samhuk/ts-pg-orm/wiki/Integration-Tests)
+
+# Contributing
+
+[Overview](https://github.com/samhuk/ts-pg-orm/blob/master/contributing/development.md)
