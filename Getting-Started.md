@@ -19,8 +19,7 @@ We define what our objects are via **Data Formats**. For our app, we will want t
 Our User Data Format can be defined like so:
 
 ```typescript
-import { createDataFormat } from 'ts-pg-orm/dist/dataFormat'
-import { DataType, EpochSubType, NumSubType, StrSubType } from 'ts-pg-orm/dist/dataFormat/types/dataType'
+import { createDataFormat, DataType, EpochSubType, NumSubType, StrSubType } from 'ts-pg-orm'
 
 const BASE_FIELDS = createCommonFields({
   id: { type: DataType.NUM, subType: NumSubType.SERIAL },
@@ -52,8 +51,7 @@ const ARTICLE_DF = createDataFormat('article', {
 We need to load in our Data Formats and define any **Relations** between them. In our case, they have one relation: Each Article relates to a User by the `creatorUserId` field. We achieve this like so:
 
 ```typescript
-import { createTsPgOrm } from 'ts-pg-orm'
-import { RelationType } from 'ts-pg-orm/dist/relations/types'
+import { createTsPgOrm, RelationType } from 'ts-pg-orm'
 
 const ORM = const ORM = createTsPgOrm([USER_DF, ARTICLE_DF] as const)
   .setRelations([
@@ -164,12 +162,9 @@ const deletedUser = await ORM.stores.user.delete({
 We can define useful types from our Data Formats using a collection of generic types provided by ts-pg-orm like so:
 
 ```typescript
-import { CreateRecordOptions } from 'ts-pg-orm/dist/dataFormat/types/createRecordOptions'
-import { ToRecord } from 'ts-pg-orm/dist/dataFormat/types/record'
-import { StoresAndJoinTableStores } from 'ts-pg-orm/dist/stores/types'
+import { CreateRecordOptions, ToRecord, ToStores } from 'ts-pg-orm/dist/dataFormat/types/createRecordOptions'
 
-type Stores = StoresAndJoinTableStores<typeof ORM['dataFormats'], typeof ORM['relations']>
-
+type Stores = ToStores <typeof ORM>
 type UserRecord = ToRecord<typeof USER_DF>
 /*
 type UserRecord = {
