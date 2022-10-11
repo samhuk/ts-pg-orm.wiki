@@ -73,7 +73,7 @@ Before using the ORM instance, it needs to connect to a PostgreSQL database and 
 import { createConsoleLogEventHandlers } from 'simple-pg-client'
 
 const provisionOrm = async () => {
-  await ORM.initDbClient({
+  const orm = await ORM.initDbClient({
     host: 'localhost',
     port: 5432,
     user: 'postgres',
@@ -85,8 +85,9 @@ const provisionOrm = async () => {
       ...createConsoleLogEventHandlers(),
     },
   })
-  await ORM.unprovisionStores()
-  await ORM.provisionStores()
+  await orm.unprovisionStores()
+  await orm.provisionStores()
+  return orm // Asynchronously return a connected ORM
 }
 ```
 
@@ -94,17 +95,19 @@ This will use `simple-pg-client` to connect to the defined PostgreSQL server, cr
 
 # Using Data Stores
 
-With the ORM instance, created, connected, and provisioned, we can start performing fully auto-completing CRUD operations on data stores:
+With the `ORM` instance created and a connected and provisioned `orm` created, we can start performing fully auto-completing CRUD operations on data stores.
+
+For more in-depth details about querying, see [Querying](https://github.com/samhuk/ts-pg-orm/wiki/Querying).
 
 ## Creating Records
 
 ```typescript
-const user1 = await ORM.stores.user.create({
+const user1 = await orm.stores.user.create({
   name: 'User 1',
   email: 'user1@email.com',
   passwordHash: '123',
 })
-const article1 = await ORM.stores.article.create({
+const article1 = await orm.stores.article.create({
   title: 'Article 1',
   creatorUserId: user1.id,
   body: 'lorum ipsum',
@@ -117,7 +120,7 @@ const article1 = await ORM.stores.article.create({
 import { Operator } from '@samhuk/data-filter/dist/types'
 import { SortingDirection } from '@samhuk/data-query/dist/sorting/types'
 
-const userWithTheirArticles = await ORM.stores.user.get({
+const userWithTheirArticles = await orm.stores.user.get({
   fields: ['uuid', 'name', 'email', 'dateCreated'],
   filter: { field: 'dateDeleted', op: Operator.EQUALS, val: null },
   relations: {
@@ -137,7 +140,7 @@ const userWithTheirArticles = await ORM.stores.user.get({
 ## Updating Records
 
 ```typescript
-const updatedUser = await ORM.stores.user.update({
+const updatedUser = await orm.stores.user.update({
   record: { name: 'not User 1 anymore' },
   query: {
     filter: { field: 'id', op: Operator.EQUALS, val: 1 },
@@ -149,7 +152,7 @@ const updatedUser = await ORM.stores.user.update({
 ## Deleting Records
 
 ```typescript
-const deletedUser = await ORM.stores.user.delete({
+const deletedUser = await orm.stores.user.delete({
   query: {
     filter: { field: 'id', op: Operator.EQUALS, val: 1 },
   },
