@@ -6,7 +6,7 @@ This guide will walk you through using the ORM for a simple two-object app.
 
 # Installing
 
-`npm i --save ts-pg-orm @samhuk/data-filter @samhuk/data-query`
+`npm i --save ts-pg-orm @samhuk/data-filter @samhuk/data-query simple-pg-client`
 
 # Configuration
 
