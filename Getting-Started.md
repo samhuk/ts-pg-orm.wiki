@@ -2,7 +2,7 @@ This guide will walk you through using the ORM for a simple two-object app.
 
 # Prerequisites
 
-[node and npm](https://nodejs.org/en/download/) (verified compatibility back to Node version v12.x)
+[node and npm](https://nodejs.org/en/download/) (verified compatibility between Node versions 14.x to 18.x)
 
 # Installing
 
