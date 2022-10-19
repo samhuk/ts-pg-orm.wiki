@@ -73,7 +73,7 @@ Before using the ORM instance, it needs to connect to a PostgreSQL database and 
 import { createConsoleLogEventHandlers } from 'simple-pg-client'
 
 const provisionOrm = async () => {
-  const orm = await ORM.initDbClient({
+  const orm = await ORM.connect({
     host: 'localhost',
     port: 5432,
     user: 'postgres',
